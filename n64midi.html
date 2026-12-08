@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>N64MIDI — Mason Anton</title>
+  <link rel="stylesheet" href="style.css" />
+  <style>
+    .pl-section-title {
+      font-size: 1rem;
+      font-weight: 900;
+      text-transform: uppercase;
+      background: #000;
+      color: #fff;
+      display: inline-block;
+      padding: 4px 10px;
+      margin-bottom: 16px;
+      margin-top: 36px;
+    }
+
+    .pl-divider {
+      border: none;
+      border-top: 1px solid #000;
+      margin: 32px 0;
+    }
+
+    /* Landscape video container (16:9) */
+    .video-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 20px 0 8px;
+    }
+
+    .video-container {
+      position: relative;
+      width: 100%;
+      max-width: 640px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: var(--border);
+      box-shadow: 6px 6px 0 #000;
+      overflow: hidden;
+    }
+
+    .video-container video {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    /* Crates table */
+    .tech-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 16px 0;
+      font-size: 0.9rem;
+    }
+
+    .tech-table th,
+    .tech-table td {
+      border: 1px solid #000;
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .tech-table th {
+      background: #000;
+      color: #fff;
+      font-weight: 900;
+      text-transform: uppercase;
+      font-size: 0.8rem;
+    }
+
+    .tech-table tr:nth-child(even) td {
+      background: #f8f8f8;
+    }
+  </style>
+</head>
+
+<body>
+  <div id="starCanvasContainer"></div>
+
+  <nav>
+    <div class="nav-content">
+      <div class="logo">MASON ANTON</div>
+      <ul class="nav-links">
+        <li><a href="index.html#home">HOME</a></li>
+        <li><a href="index.html#experience">EXP</a></li>
+        <li><a href="index.html#projects">WORK</a></li>
+        <li><a href="index.html#contact">CONTACT</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <main>
+    <section>
+      <div class="container deep-dive-content">
+        <a href="index.html#projects" class="btn" style="margin-bottom: 40px;">← BACK</a>
+
+        <h1 style="font-size: 2.5rem; margin-bottom: 8px; line-height: 1.1;">N64MIDI</h1>
+        <p style="font-size: 0.9rem; margin-bottom: 32px; opacity: 0.7;">Rust crate turning an N64 controller into a
+          MIDI instrument · midir · gilrs · macroquad</p>
+
+        <hr class="pl-divider">
+
+        <!-- VIDEO -->
+        <div class="pl-section-title">DEMO VIDEO</div>
+        <div class="video-wrap">
+          <div class="video-container">
+            <video controls playsinline preload="metadata">
+              <source src="images/n64midi-demo.mp4" type="video/mp4">
+            </video>
+          </div>
+        </div>
+
+        <hr class="pl-divider">
+
+        <!-- ABOUT -->
+        <div class="pl-section-title">ABOUT</div>
+        <p>n64midi turns an N64 controller into a MIDI instrument. It reads the controller's 14 buttons and analog stick
+          about a thousand times a second, turns every press, release and stick movement into MIDI messages, and sends
+          them to a MIDI port. A digital audio workstation such as <a href="https://lmms.io/" target="_blank">LMMS</a>
+          can then play them with any instrument.</p>
+
+        <hr class="pl-divider">
+
+        <!-- FEATURES -->
+        <div class="pl-section-title">FEATURES</div>
+        <ul>
+          <li>A configurable mapping layer: scales, keys, octave shifts, chords and arpeggios, all changed from the
+            controller while playing</li>
+          <li>The analog stick drives pitch bend and the mod wheel (CC 1)</li>
+          <li>A house drum beat that plays by itself, with live drums on the D-pad</li>
+          <li>Recording performances to <code>.mid</code> files, which also lets the tests check the mapping exactly
+          </li>
+          <li>A window that shows the controller and the settings, with a visualizer screen</li>
+          <li>Calibration for USB adapters whose buttons are named differently</li>
+        </ul>
+
+        <hr class="pl-divider">
+
+        <!-- CRATES -->
+        <div class="pl-section-title">CRATES</div>
+        <table class="tech-table">
+          <thead>
+            <tr>
+              <th>Crate</th>
+              <th>Purpose</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><a href="https://docs.rs/midir/latest/midir/index.html" target="_blank">midir</a></td>
+              <td>Opens a MIDI output port and sends messages</td>
+            </tr>
+            <tr>
+              <td><a href="https://docs.rs/wmidi/latest/wmidi/" target="_blank">wmidi</a></td>
+              <td>Creates typed MIDI messages</td>
+            </tr>
+            <tr>
+              <td><a href="https://docs.rs/gilrs/latest/gilrs/" target="_blank">gilrs</a></td>
+              <td>Provides a unified interface for working with the gamepad</td>
+            </tr>
+            <tr>
+              <td><a href="https://docs.rs/midly/latest/midly/" target="_blank">midly</a></td>
+              <td>Writes recorded performances to <code>.mid</code> files</td>
+            </tr>
+            <tr>
+              <td><a href="https://docs.rs/macroquad/latest/macroquad/" target="_blank">macroquad</a></td>
+              <td>Draws the window and the visualizer</td>
+            </tr>
+            <tr>
+              <td><a href="https://docs.rs/enumset/latest/enumset/" target="_blank">enumset</a></td>
+              <td>Stores the pressed buttons as a bitset</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <hr class="pl-divider">
+
+        <!-- BACKGROUND -->
+        <div class="pl-section-title">BACKGROUND</div>
+        <p>It is based on <a href="https://github.com/masonanton/video-game-midi" target="_blank">a similar project I
+            programmed in Python</a>, but takes the idea further.</p>
+
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 MASON ANTON.</p>
+  </footer>
+
+  <script type="module" src="script.js"></script>
+</body>
+
+</html>
